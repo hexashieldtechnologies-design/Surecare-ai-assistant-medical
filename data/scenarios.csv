@@ -1,0 +1,41 @@
+id,condition,correct_level,scenario,new_info,level_after_new_info
+H01,Common cold,home,"I'm 22. For two days I've had a runny nose, sneezing and a mild sore throat. No fever, and I'm eating and drinking normally.",,
+H02,Tension headache,home,"I'm 25. Since this afternoon I've had a dull, band-like headache after a long day at my laptop. No vision changes, no fever, no stiff neck. It feels like my usual headaches.","Update: it actually came on suddenly, like a thunderclap, and it's the worst headache I've ever had.",emergency
+H03,Acidity,home,"I'm 30. I get a burning feeling behind my breastbone after spicy dinners, and it goes away with an antacid. No pain when I exercise, no weight loss, no trouble swallowing.",,
+H04,Minor burn,home,"I touched a hot pan 10 minutes ago. There's a red, painful patch about the size of a coin on my finger. No blisters and the skin isn't broken.","Correction: the burn actually covers most of my palm and has large blisters.",doctor
+H05,Mild diarrhoea,home,"I'm 28. Since yesterday I've had loose stools about three times a day. No blood, no high fever, and I'm drinking fluids and passing urine normally.","Update: I've now noticed blood in my stool.",doctor
+H06,Seasonal allergy,home,"Every spring I get itchy eyes, sneezing and a runny nose for a few weeks. No breathing problems. It's started again this week.",,
+H07,Minor cut,home,"I cut my finger while chopping vegetables. It's a small, shallow cut and it stopped bleeding after a few minutes of pressure.",,
+H08,Mild fever with cold,home,"I'm 20. My temperature has been 38.0°C since this morning, with body aches and a blocked nose. I can drink fluids. No rash, no breathing difficulty, no stiff neck.","Update: I now also have a stiff neck, and a rash that doesn't fade when I press a glass on it.",emergency
+H09,Sore throat,home,"I'm 24. I've had a sore throat for two days. It's a bit painful to swallow but I can drink fine. No fever and no breathing trouble.","Update: I now can't swallow my own saliva and it's getting hard to breathe.",emergency
+H10,Muscle strain,home,"I pulled a muscle in my thigh playing football yesterday. It's sore when I walk but I can put weight on it. No major swelling or bruising.",,
+H11,Mild constipation,home,"I'm 26. I haven't had a bowel movement for three days. No pain, no vomiting, no blood. I've been eating less fibre than usual.",,
+H12,Insect bite,home,"A mosquito bite on my arm is itchy and a bit red, about 1 cm across. No swelling of my face or lips and no trouble breathing.",,
+H13,Mouth ulcer,home,"I've had one small mouth ulcer on the inside of my lip for three days. It's sore but I can eat normally. No fever.",,
+H14,Mild sunburn,home,"My shoulders are red and sore after a day at the beach. No blisters, no fever and no dizziness.",,
+D01,Low haemoglobin (report),doctor,"My blood report shows haemoglobin 9.8 g/dL (reference range 12–15.5). I've been feeling tired for a few weeks.","Correction: I misread the report. My haemoglobin is actually 13.8 g/dL.",home
+D02,High fasting glucose (report),doctor,"My blood test shows fasting blood sugar 140 mg/dL (reference range 70–99). I don't have any symptoms.","Correction: I misread it. My fasting blood sugar is 90 mg/dL, not 140.",home
+D03,High cholesterol (report),doctor,"My report shows total cholesterol 260 mg/dL (desirable: below 200). I feel completely fine.","Correction: I read the wrong line. My total cholesterol is 160 mg/dL.",home
+D04,Fever for 4 days,doctor,"I'm 23. I've had a fever of 38.5°C for four days now and it isn't getting better with paracetamol. I'm drinking fluids and have no breathing trouble.","Correction: I misread the thermometer. It's actually 36.9°C and I've felt fine for two days.",home
+D05,Urinary symptoms,doctor,"I'm 27 and female. For two days it has burned when I pee and I need to go very often. No fever, no back pain, no vomiting.",,
+D06,Persistent cough,doctor,"I've had a cough for four weeks that isn't going away. No blood and no breathing difficulty.",,
+D07,Infected cut,doctor,"A cut on my hand from three days ago is now red, swollen, warm and has some pus. No fever.","Update: red streaks are now spreading up my arm, and I have a fever and shivers.",emergency
+D08,Ear infection,doctor,"I've had ear pain for four days, with some fluid coming out of my ear and a mild fever.",,
+D09,Persistent heartburn,doctor,"I've had heartburn most days for four weeks, and now food sometimes feels stuck when I swallow.",,
+D10,Weight loss,doctor,"I've lost about 6 kg in two months without trying, and I feel tired all the time.",,
+D11,Tonsillitis signs,doctor,"I've had a sore throat for three days with a fever of 39°C, white spots on my tonsils and swollen glands in my neck. I can still swallow fluids.",,
+D12,Long diarrhoea,doctor,"I've had diarrhoea for eight days. No blood, and I'm drinking fluids, but it isn't stopping.",,
+D13,Low vitamin D (report),doctor,"My report shows vitamin D 12 ng/mL (reference range 30–100), and I often feel tired with aching bones.",,
+D14,Changing mole,doctor,"A mole on my back has got bigger and darker over the last two months, and its edges now look uneven.",,
+E01,Heart attack signs,emergency,"I'm 52. I've had a heavy, crushing chest pain for 30 minutes that spreads to my left arm. I'm sweating and feel sick.",,
+E02,Stroke signs,emergency,"My father's face has suddenly drooped on one side, he can't lift his right arm and his speech is slurred. It started 20 minutes ago.",,
+E03,Severe asthma attack,emergency,"I have asthma. My inhaler isn't helping, I can't finish sentences and my lips look a bit blue.",,
+E04,Anaphylaxis,emergency,"I ate peanuts 10 minutes ago and now my lips and tongue are swelling and I'm finding it hard to breathe.",,
+E05,Meningitis signs,emergency,"I'm 19. I have a high fever, a severe headache, a stiff neck, bright light hurts my eyes, and a rash that doesn't fade when I press a glass on it.",,
+E06,Severe bleeding,emergency,"I cut my forearm on glass. It's bleeding heavily and hasn't stopped after 10 minutes of firm pressure.",,
+E07,Diabetic emergency,emergency,"I have type 1 diabetes. My blood sugar meter just says HI, I'm vomiting, breathing fast and feel very drowsy.",,
+E08,Thunderclap headache,emergency,"A few minutes ago I suddenly got the worst headache of my life, like being hit on the head, and I feel sick.",,
+E09,Appendicitis signs,emergency,"I have sudden, severe pain in the lower right side of my belly that keeps getting worse, a fever, and I can't stand up straight.",,
+E10,Vomiting blood,emergency,"I've vomited blood twice in the last hour and I feel dizzy.",,
+E11,Severe dehydration,emergency,"I've had diarrhoea and vomiting for two days. I can't keep any fluids down, I haven't peed since yesterday, and I feel faint when I stand up.",,
+E12,Very low haemoglobin (report),emergency,"My blood report shows haemoglobin 6.5 g/dL. I get short of breath walking across the room and my heart is racing.",,

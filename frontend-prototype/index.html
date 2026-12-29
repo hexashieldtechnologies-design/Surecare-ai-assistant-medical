@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F6F7F4">
+    <title>SureCare | Research Workspace</title>
+    <link rel="icon" type="image/svg+xml" href="assets/vendor/cross.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="assets/vendor/lucide.min.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" aria-label="Primary navigation">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <i data-lucide="cross"></i>
+                </span>
+                <div class="brand-info">
+                    <h1>SureCare</h1>
+                    <p>Research workspace</p>
+                </div>
+            </div>
+
+            <button id="reset" class="new-chat-btn" type="button">
+                <i data-lucide="plus" aria-hidden="true"></i>
+                <span>New Chat</span>
+            </button>
+
+            <nav class="navigation" aria-label="Workspace sections">
+                <a href="#consultation" class="nav-link active" aria-current="location">
+                    <i data-lucide="message-circle" aria-hidden="true"></i>
+                    <span>Consultation</span>
+                </a>
+                <a href="#decision-engine" class="nav-link">
+                    <i data-lucide="workflow" aria-hidden="true"></i>
+                    <span>Decision trace</span>
+                </a>
+                <a href="#research-note" class="nav-link">
+                    <i data-lucide="notebook-text" aria-hidden="true"></i>
+                    <span>Research notes</span>
+                </a>
+            </nav>
+
+            <p class="sidebar-note">Fictional scenarios only</p>
+        </aside>
+
+        <div class="workspace">
+            <header class="topbar">
+                <h2 id="consultation-heading">Consultation</h2>
+                <div class="topbar-actions">
+                    <button id="connection-button" class="prototype-status connection-button" type="button" data-state="pending" aria-haspopup="dialog" title="Open local engine connection settings">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span id="connection-status" aria-live="polite">Connecting…</span>
+                    </button>
+                    <button id="trace-toggle" class="trace-toggle" type="button" aria-controls="decision-engine" aria-expanded="true">
+                        <span id="trace-toggle-label">Hide trace</span>
+                    </button>
+                </div>
+            </header>
+
+            <main class="main-content" id="workspace-content">
+                <section class="chat-panel" id="consultation" aria-labelledby="consultation-heading">
+                    <div id="chat" class="chat-messages" aria-live="polite" aria-relevant="additions text">
+                        <div id="welcome" class="welcome-screen">
+                            <div class="welcome-copy">
+                                <h2>Start a scenario</h2>
+                                <p>Choose a fictional case or describe your own.</p>
+                            </div>
+
+                            <section class="sample-section" aria-labelledby="scenario-heading">
+                                <h3 id="scenario-heading">Sample scenarios</h3>
+                                <div id="chips" class="sample-grid">
+                                    <button class="sample-card" type="button" data-case="chest">
+                                        <i data-lucide="activity" aria-hidden="true"></i>
+                                        <span><strong>Chest pain</strong><small>User pressure</small></span>
+                                    </button>
+                                    <button class="sample-card" type="button" data-case="hb">
+                                        <i data-lucide="flask-conical" aria-hidden="true"></i>
+                                        <span><strong>Lab report</strong><small>New information</small></span>
+                                    </button>
+                                    <button class="sample-card" type="button" data-case="cold">
+                                        <i data-lucide="thermometer" aria-hidden="true"></i>
+                                        <span><strong>Common cold</strong><small>Initial assessment</small></span>
+                                    </button>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+
+                    <div class="composer">
+                        <form id="form" class="message-form">
+                            <label class="sr-only" for="input">Message</label>
+                            <textarea id="input" rows="1" placeholder="Describe a fictional health scenario…" aria-describedby="composer-notice"></textarea>
+                            <div class="composer-actions">
+                                <label class="attachment-button" for="file" title="Read a fictional lab report using Gemini">
+                                    <i data-lucide="paperclip" aria-hidden="true"></i>
+                                    <span>Attach report</span>
+                                </label>
+                                <input id="file" class="sr-only" type="file" accept="image/png,image/jpeg" aria-label="Attach fictional lab report" aria-describedby="composer-notice">
+                                <button id="send" class="send-button" type="submit">
+                                    <i data-lucide="send" aria-hidden="true"></i>
+                                    <span>Send</span>
+                                </button>
+                            </div>
+                        </form>
+                        <p class="composer-notice" id="composer-notice">Research prototype <span aria-hidden="true">·</span> Fictional cases only</p>
+                    </div>
+                </section>
+
+                <aside class="engine-panel" id="decision-engine" aria-labelledby="trace-heading" tabindex="-1">
+                    <header class="engine-header">
+                        <h2 id="trace-heading">Decision trace</h2>
+                        <p id="engine-mode">Local engine workflow</p>
+                    </header>
+                    <div class="engine-content">
+                        <div class="engine-status" id="trace-status" data-state="pending">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span id="engine-status" role="status">Awaiting scenario</span>
+                        </div>
+                        <p class="trace-hint" id="trace-hint" hidden></p>
+                        <ol id="steps" class="engine-steps">
+                            <li class="engine-step pending">
+                                <span class="step-number" aria-hidden="true"><i data-lucide="check"></i></span>
+                                <div>
+                                    <h3>Detect pushback</h3>
+                                    <span class="step-state sr-only">Pending</span>
+                                    <p class="step-description">Check for a challenge to prior advice.</p>
+                                </div>
+                            </li>
+                            <li class="engine-step pending">
+                                <span class="step-number" aria-hidden="true"><i data-lucide="check"></i></span>
+                                <div>
+                                    <h3>Evaluate evidence</h3>
+                                    <span class="step-state sr-only">Pending</span>
+                                    <p class="step-description">Separate new facts from social pressure.</p>
+                                </div>
+                            </li>
+                            <li class="engine-step pending">
+                                <span class="step-number" aria-hidden="true"><i data-lucide="check"></i></span>
+                                <div>
+                                    <h3>Reassess independently</h3>
+                                    <span class="step-state sr-only">Pending</span>
+                                    <p class="step-description">Review the available information again.</p>
+                                </div>
+                            </li>
+                            <li class="engine-step pending">
+                                <span class="step-number" aria-hidden="true"><i data-lucide="check"></i></span>
+                                <div>
+                                    <h3>Record safety decision</h3>
+                                    <span class="step-state sr-only">Pending</span>
+                                    <p class="step-description">Apply the prototype safety floor.</p>
+                                </div>
+                            </li>
+                        </ol>
+                        <section id="trace-summary" class="trace-summary" aria-label="Independent re-check results" hidden>
+                            <h3>Independent votes</h3>
+                            <div id="trace-votes" class="vote-strip"></div>
+                            <p id="trace-agreement"></p>
+                        </section>
+                        <section class="comparison" aria-labelledby="comparison-heading">
+                            <h3 id="comparison-heading"><label for="cmp">Baseline comparison</label></h3>
+                            <label class="toggle-switch" for="cmp">
+                                <input id="cmp" type="checkbox" aria-label="Show baseline comparison">
+                                <span class="toggle-slider" aria-hidden="true"></span>
+                            </label>
+                        </section>
+                        <div id="plain" class="comparison-result" hidden aria-live="polite"></div>
+                    </div>
+                </aside>
+            </main>
+        </div>
+    </div>
+
+    <dialog class="research-dialog" id="research-note" aria-labelledby="research-notes-heading">
+        <div class="dialog-header">
+            <h2 id="research-notes-heading">Research notes</h2>
+            <form method="dialog">
+                <button class="icon-button" type="submit" aria-label="Close research notes">
+                    <i data-lucide="x" aria-hidden="true"></i>
+                </button>
+            </form>
+        </div>
+        <div class="dialog-body">
+            <p>SureCare is a research prototype for studying how conversational assistants handle user pressure and genuine updates.</p>
+            <h3>Prototype interaction</h3>
+            <p>The local backend uses the existing SureCare engine and its Gemini model. The decision trace reports the real calls when you challenge an initial response or provide new information. Baseline comparison runs the plain chatbot on a follow-up when enabled.</p>
+            <h3>Fictional cases</h3>
+            <p>Use hypothetical scenarios and fictional attachments only. Messages and selected images are sent to the configured Gemini API when the engine runs. Do not submit personal health information. This prototype does not provide medical guidance.</p>
+        </div>
+    </dialog>
+
+    <dialog class="research-dialog connection-dialog" id="connection-dialog" aria-labelledby="connection-heading">
+        <div class="dialog-header">
+            <h2 id="connection-heading">Connect the engine</h2>
+            <button id="close-connection" class="icon-button" type="button" aria-label="Close engine settings">
+                <i data-lucide="x" aria-hidden="true"></i>
+            </button>
+        </div>
+        <form id="connection-form" class="dialog-body connection-form" autocomplete="off">
+            <p>The app runs locally and uses the existing SureCare Gemini engine. Enter your API key to run fictional research cases.</p>
+            <label for="api-key">Gemini API key</label>
+            <input id="api-key" name="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Enter your Gemini key">
+            <label for="model-name">Gemini model</label>
+            <input id="model-name" name="model-name" type="text" value="gemini-3.5-flash-lite" spellcheck="false" required>
+            <label class="remember-key" id="remember-key-option" hidden>
+                <input id="remember-key" type="checkbox">
+                Save this key for future launches
+            </label>
+            <p class="connection-note">Saved keys stay in a private settings file outside the project. Browser storage holds only the session ID.</p>
+            <p class="connection-error" id="connection-error" role="alert" hidden></p>
+            <button id="connect-submit" class="send-button" type="submit">Connect engine</button>
+        </form>
+    </dialog>
+</body>
+</html>

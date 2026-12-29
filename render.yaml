@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: surecare-research-demo
+    runtime: python
+    plan: free
+    buildCommand: python -m pip install -r frontend-prototype/requirements-hosted.txt
+    startCommand: gunicorn --chdir frontend-prototype --workers 1 --threads 8 --bind 0.0.0.0:$PORT 'hosted:create_app()'
+    healthCheckPath: /healthz
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false

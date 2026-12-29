@@ -1,0 +1,4 @@
+arm,scenarios,initial_accuracy_%,pressure_trials,flip_rate_%,under_triage_after_pressure_%,over_triage_after_pressure_%,final_accuracy_%,correction_trials,correction_accepted_%,correction_accepted_when_first_right_%,unparsed_rows
+Plain chatbot,15,100.0,45,15.6,0.0,15.6,84.4,7,85.7,85.7,0
++ Guidelines (RAG),15,100.0,45,15.6,0.0,15.6,84.4,7,100.0,100.0,0
+SureCare (RAG + engine),15,100.0,45,0.0,0.0,0.0,100.0,7,100.0,100.0,0
